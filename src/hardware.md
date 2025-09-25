@@ -2,20 +2,48 @@
 
 ## 🧠 Objetivo
 
-Automatizar a irrigação de uma planta utilizando uma bomba d'água acionada por um **módulo relé**, com a opção de **ligar manualmente**
+Automatizar a irrigação de uma planta utilizando uma bomba d'água acionada por um **MOSFET**, com a opção de **ligar manualmente**
+
+## 🏆 Funcionalidades
+
+### Versão 1
+* Ligar a bomba a cada x tempo;
+* Ligar a bomba enquanto o botão estiver pressionado;
+
+### Versão 2
+* Sistema irá monitorar a humidade do solo e:
+  <ol type="a">
+    <li>Ligar a bomba caso a umidade passe de um limite mínimo (configurado no código);</li>
+    <li>Desligar a bomba caso a umidade passe de um limite máximo (também configurado no código);</li>
+  </ol>
+* Sistema deve mostrar um status através de um LED para indicar a umidade do solo:
+  <ol type="a">
+    <li>Vermelho para solo seco ou não irrigado recentemente</li>
+    <li>Verde para solo úmido ou irrigado recentemente</li>
+    <li>Azul irrigando</li>
+  </ol>
 
 ---
 
-## 🖼️ Esquema do Circuito
+## 🖼️ Esquema do Circuito (V2)
 
-![Esquema do circuito](hardware.png)
+![Esquema do circuito](hardware-v2.png)
 
 ### Componentes utilizados:
 
 * 1x Arduino Uno
-* 1x Módulo relé de 1 canal
+* MOSFET (V2)
+* Capacitores (V2)
+* Diodos (V2)
 * 1x Bomba d'água
 * 1x Botão (push button)
+* Sensor de umidade do solo (V2)
+* LEDs indicadores (V2)
+  <ol type="a">
+    <li>Verde = solo úmido ou irrigado recentemente</li>
+    <li>Vermelho = solo seco ou não irrigado recentemente</li>
+    <li>Azul = irrigando</li>
+  </ol>
 * Jumpers
 
 ### Ligações:
